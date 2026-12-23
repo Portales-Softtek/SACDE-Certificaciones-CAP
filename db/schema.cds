@@ -35,7 +35,9 @@ entity Solicitudes : cuid, managed {
     errorSAP      : String(500);
     periodoDesde  : Date;                 // inicio del período certificado (dentro de la vigencia de la OC)
     periodoHasta  : Date;
-    referencia    : String(40);           // texto breve de la HES (por ejemplo, el mes)
+    identificacion : String(40);          // US-C07: identificación obligatoria (texto breve de la HES, por ejemplo "Noviembre 2026")
+    referencia    : String(40);           // referencia opcional
+    observacion   : String(500);          // texto libre opcional
     clonDe        : Association to Solicitudes;
     posiciones    : Composition of many Posiciones on posiciones.solicitud = $self;
     historial     : Composition of many Historial on historial.solicitud = $self;
@@ -45,7 +47,7 @@ entity Posiciones : cuid {
     solicitud   : Association to Solicitudes not null;
     ebelp       : String(5)  not null;
     textoBreve  : String(40);
-    unidadMedida   : String(3);           // MON (meses) u HR (horas), tomada de la OC
+    unidadMedida   : String(3);           // MES (meses) u HS (horas), tomada de la OC
     precioUnitario : Decimal(13,2);       // tomado de la OC
     importe        : Decimal(15,2);       // cantidad a certificar x precio unitario (calculado en servidor)
     hesNumero   : String(10);           // idempotencia por posición

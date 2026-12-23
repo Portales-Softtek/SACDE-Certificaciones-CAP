@@ -35,6 +35,12 @@ module.exports = class ProveedorService extends cds.ApplicationService {
             if (req.data.estado && req.data.estado !== N.ESTADO.Borrador) {
                 return req.reject(400, 'El estado lo controla el sistema');
             }
+            // US-C07: la identificación es obligatoria; referencia y observación son opcionales.
+            if (req.event === 'CREATE' || 'identificacion' in req.data) {
+                if (!String(req.data.identificacion ?? '').trim()) {
+                    return req.reject(400, 'Indique la identificación de la solicitud');
+                }
+            }
         });
 
         this.on('enviar', Solicitudes, async req => {
@@ -55,6 +61,7 @@ module.exports = class ProveedorService extends cds.ApplicationService {
             }
 
             // Período certificado dentro de la vigencia de la OC.
+            if (!String(sol.identificacion ?? '').trim()) return req.reject(400, 'Indique la identificación de la solicitud');
             if (!sol.periodoDesde || !sol.periodoHasta) return req.reject(400, 'Indique el período certificado');
             if (sol.periodoDesde > sol.periodoHasta) return req.reject(400, 'El período desde es posterior al hasta');
             if (sol.periodoDesde < oc.vigenteDesde || sol.periodoHasta > oc.vigenteHasta) {
@@ -64,6 +71,11 @@ module.exports = class ProveedorService extends cds.ApplicationService {
             // Saldo por línea de servicio y cálculo de importe por posición (cantidad × precio unitario de la OC).
             const lineas = await SELECT.from(Lineas).where({ posicion_ID: { in: posiciones.map(p => p.ID) } });
             for (const l of lineas) {
+                // US-C09: en meses (MES) la cantidad es entera; en horas (HS) admite decimales.
+                const opUM = oc.posiciones.find(x => x.ebelp === l.ebelp);
+                if (opUM?.unidadMedida === 'MES' && !Number.isInteger(Number(l.cantidad))) {
+                    return req.reject(400, `La posición ${l.ebelp} se mide en meses (MES): la cantidad debe ser un número entero`);
+                }
                 const saldo = await N.saldoDisponible(sol.ebeln, l.ebelp, l.lineaServicio, await cantidadOC(oc, l.ebelp, l.lineaServicio));
                 if (Number(l.cantidad) > saldo) {
                     return req.reject(400, `Cantidad ${l.cantidad} supera el saldo ${saldo} en posición ${l.ebelp}, línea ${l.lineaServicio}`);
@@ -126,7 +138,9 @@ async function INSERTAR_BORRADOR(srv, sol) {
     const { Solicitudes, Posiciones, Lineas } = srv.entities;
     const nuevaID = N.uuid();
     await INSERT_ROW(Solicitudes, {
-        ID: nuevaID, ebeln: sol.ebeln, estado: N.ESTADO.Borrador, clonDe_ID: sol.ID
+        ID: nuevaID, ebeln: sol.ebeln, estado: N.ESTADO.Borrador, clonDe_ID: sol.ID,
+        periodoDesde: sol.periodoDesde, periodoHasta: sol.periodoHasta,
+        identificacion: sol.identificacion, referencia: sol.referencia, observacion: sol.observacion
     });
     const posiciones = await SELECT.from(Posiciones).where({ solicitud_ID: sol.ID });
     for (const p of posiciones) {

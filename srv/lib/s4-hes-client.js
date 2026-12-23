@@ -20,7 +20,7 @@ const OC_MOCK = {
             {
                 ebelp: '00010',
                 textoBreve: 'Mantenimiento mensual',
-                unidadMedida: 'HR',
+                unidadMedida: 'HS',
                 precioUnitario: 150,
                 lineas: [
                     { lineaServicio: '0000000010', cantidad: 100 },
@@ -30,7 +30,7 @@ const OC_MOCK = {
             {
                 ebelp: '00020',
                 textoBreve: 'Soporte especializado',
-                unidadMedida: 'MON',
+                unidadMedida: 'MES',
                 precioUnitario: 2500,
                 lineas: [{ lineaServicio: '0000000010', cantidad: 20 }]
             }
@@ -48,7 +48,7 @@ const OC_MOCK = {
             {
                 ebelp: '00010',
                 textoBreve: 'Consultoría',
-                unidadMedida: 'HR',
+                unidadMedida: 'HS',
                 precioUnitario: 200,
                 lineas: [{ lineaServicio: '0000000010', cantidad: 50 }]
             }
