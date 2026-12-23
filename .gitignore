@@ -1,0 +1,8 @@
+node_modules/
+gen/
+*.sqlite
+db.sqlite
+.cdsrc-private.json
+default-*.json
+mta_archives/
+*.mtar
