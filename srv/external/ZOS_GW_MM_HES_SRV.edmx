@@ -1,0 +1,209 @@
+<edmx:Edmx xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData" Version="1.0">
+<edmx:Reference xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx" Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_AGGREGATION',Version='0001',SAP__Origin='')/$value">
+<edmx:Include Namespace="Org.OData.Aggregation.V1" Alias="Aggregation"/>
+</edmx:Reference>
+<edmx:Reference xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx" Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_ANALYTICS',Version='0001',SAP__Origin='')/$value">
+<edmx:Include Namespace="com.sap.vocabularies.Analytics.v1" Alias="Analytics"/>
+</edmx:Reference>
+<edmx:Reference xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx" Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CAPABILITIES',Version='0001',SAP__Origin='')/$value">
+<edmx:Include Namespace="Org.OData.Capabilities.V1" Alias="Capabilities"/>
+</edmx:Reference>
+<edmx:Reference xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx" Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CODELIST',Version='0001',SAP__Origin='')/$value">
+<edmx:Include Namespace="com.sap.vocabularies.CodeList.v1" Alias="SAP__CodeList"/>
+</edmx:Reference>
+<edmx:Reference xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx" Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='')/$value">
+<edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="Common"/>
+</edmx:Reference>
+<edmx:Reference xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx" Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMUNICATION',Version='0001',SAP__Origin='')/$value">
+<edmx:Include Namespace="com.sap.vocabularies.Communication.v1" Alias="Communication"/>
+</edmx:Reference>
+<edmx:Reference xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx" Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_MEASURES',Version='0001',SAP__Origin='')/$value">
+<edmx:Include Namespace="Org.OData.Measures.V1" Alias="Measures"/>
+</edmx:Reference>
+<edmx:Reference xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx" Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_ODM',Version='0001',SAP__Origin='')/$value">
+<edmx:Include Namespace="com.sap.vocabularies.ODM.v1" Alias="SAP__ODM"/>
+</edmx:Reference>
+<edmx:Reference xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx" Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PERSONALDATA',Version='0001',SAP__Origin='')/$value">
+<edmx:Include Namespace="com.sap.vocabularies.PersonalData.v1" Alias="PersonalData"/>
+</edmx:Reference>
+<edmx:Reference xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx" Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_UI',Version='0001',SAP__Origin='')/$value">
+<edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="UI"/>
+</edmx:Reference>
+<edmx:Reference xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx" Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_VALIDATION',Version='0001',SAP__Origin='')/$value">
+<edmx:Include Namespace="Org.OData.Validation.V1" Alias="Validation"/>
+</edmx:Reference>
+<edmx:DataServices m:DataServiceVersion="2.0">
+<Schema xmlns="http://schemas.microsoft.com/ado/2008/09/edm" Namespace="ZOS_GW_MM_HES_SRV" xml:lang="es" sap:schema-version="1">
+<EntityType Name="HojaEntrada" sap:content-version="1">
+<Key>
+<PropertyRef Name="Pedido"/>
+<PropertyRef Name="Posicion"/>
+<PropertyRef Name="Referencia"/>
+</Key>
+<Property Name="NumeroHoja" Type="Edm.String" MaxLength="10" sap:unicode="false" sap:label="Hoja de entrada" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+<Property Name="Proveedor" Type="Edm.String" MaxLength="10" sap:unicode="false" sap:label="Acreedor" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+<Property Name="Pedido" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Doc.compras" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+<Property Name="Posicion" Type="Edm.String" Nullable="false" MaxLength="5" sap:unicode="false" sap:label="Posición" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+<Property Name="Texto" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:label="Texto breve" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+<Property Name="Referencia" Type="Edm.String" Nullable="false" MaxLength="16" sap:unicode="false" sap:label="Nº externo" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+<Property Name="FechaDocumento" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Fecha documento" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+<Property Name="FechaContabilizado" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Fecha contab." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+<Property Name="PeriodoDesde" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Período" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+<Property Name="PeriodoHasta" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Fin" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+<Property Name="Aceptar" Type="Edm.Boolean" sap:unicode="false" sap:label="Aceptación" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+<Property Name="Simular" Type="Edm.Boolean" sap:unicode="false" sap:label="Casilla de selección" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+<Property Name="DocumentoMaterial" Type="Edm.String" MaxLength="10" sap:unicode="false" sap:label="Doc.material" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+<NavigationProperty Name="Lineas" Relationship="ZOS_GW_MM_HES_SRV.Asoc_HojaEntrada_HojaEntradaLinea" FromRole="FromRole_Asoc_HojaEntrada_HojaEntradaLinea" ToRole="ToRole_Asoc_HojaEntrada_HojaEntradaLinea"/>
+</EntityType>
+<EntityType Name="HojaEntradaLinea" sap:content-version="1">
+<Key>
+<PropertyRef Name="Paquete"/>
+<PropertyRef Name="Linea"/>
+<PropertyRef Name="Pedido"/>
+<PropertyRef Name="Posicion"/>
+<PropertyRef Name="Referencia"/>
+</Key>
+<Property Name="Paquete" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Nº paquete" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+<Property Name="Linea" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Línea" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+<Property Name="Cantidad" Type="Edm.Decimal" Precision="13" Scale="3" sap:unicode="false" sap:unit="Unidad" sap:label="Ctd." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+<Property Name="Unidad" Type="Edm.String" MaxLength="3" sap:unicode="false" sap:label="UM base" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="unit-of-measure"/>
+<Property Name="Pedido" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Doc.compras" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+<Property Name="Posicion" Type="Edm.String" Nullable="false" MaxLength="5" sap:unicode="false" sap:label="Posición" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+<Property Name="Referencia" Type="Edm.String" Nullable="false" MaxLength="16" sap:unicode="false" sap:label="Nº externo" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+<NavigationProperty Name="toHojaEntrada" Relationship="ZOS_GW_MM_HES_SRV.Asoc_HojaEntrada_HojaEntradaLinea" FromRole="ToRole_Asoc_HojaEntrada_HojaEntradaLinea" ToRole="FromRole_Asoc_HojaEntrada_HojaEntradaLinea"/>
+</EntityType>
+<EntityType Name="ZC_HES_EntrySheetType" sap:label="HES: hojas de entrada por referencia" sap:content-version="1">
+<Key>
+<PropertyRef Name="ServiceEntrySheet"/>
+</Key>
+<Property Name="ServiceEntrySheet" Type="Edm.String" Nullable="false" MaxLength="10" sap:display-format="UpperCase" sap:label="Hoja de entrada" sap:quickinfo="Número de hoja de entrada"/>
+<Property Name="ExternalReference" Type="Edm.String" MaxLength="16" sap:display-format="UpperCase" sap:label="Nº externo" sap:quickinfo="Número externo de hoja de entrada"/>
+<Property Name="Supplier" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Proveedor"/>
+<Property Name="PurchaseOrder" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Documento compras" sap:quickinfo="Número del documento de compras"/>
+<Property Name="PurchaseOrderItem" Type="Edm.String" MaxLength="5" sap:display-format="NonNegative" sap:label="Posición" sap:quickinfo="Número de posición del documento de compras"/>
+<Property Name="IsAccepted" Type="Edm.String" MaxLength="1" sap:display-format="UpperCase" sap:label="Aceptación" sap:quickinfo="Indicador de aceptación"/>
+<Property Name="CreationDate" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Fecha de creación" sap:quickinfo="Fecha de creación del registro"/>
+<Property Name="MaterialDocument" Type="Edm.String" MaxLength="10"/>
+</EntityType>
+<EntityType Name="ZC_HES_POLineType" sap:label="HES: lineas certificables con saldo" sap:content-version="1">
+<Key>
+<PropertyRef Name="PurchaseOrder"/>
+<PropertyRef Name="PurchaseOrderItem"/>
+<PropertyRef Name="ServicePackage"/>
+<PropertyRef Name="ServiceLine"/>
+</Key>
+<Property Name="PurchaseOrder" Type="Edm.String" Nullable="false" MaxLength="10" sap:display-format="UpperCase" sap:label="Documento compras" sap:quickinfo="Número del documento de compras"/>
+<Property Name="PurchaseOrderItem" Type="Edm.String" Nullable="false" MaxLength="5" sap:display-format="NonNegative" sap:label="Posición" sap:quickinfo="Número de posición del documento de compras"/>
+<Property Name="ServicePackage" Type="Edm.String" Nullable="false" MaxLength="10" sap:display-format="NonNegative" sap:label="Nº paquete"/>
+<Property Name="ServiceLine" Type="Edm.String" Nullable="false" MaxLength="10" sap:display-format="NonNegative" sap:label="Línea" sap:quickinfo="Número de línea"/>
+<Property Name="Supplier" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Proveedor"/>
+<Property Name="PurchasingGroup" Type="Edm.String" MaxLength="3" sap:display-format="UpperCase" sap:label="Grupo de compras"/>
+<Property Name="PurchasingOrganization" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Organización compras" sap:quickinfo="Organización de compras"/>
+<Property Name="CreatedByUser" Type="Edm.String" MaxLength="12" sap:display-format="UpperCase" sap:label="Creado por" sap:quickinfo="Usuario de la persona que ha creado un documento de compras"/>
+<Property Name="PurchaseOrderType" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Cl.documento compras" sap:quickinfo="Clase de documento de compras"/>
+<Property Name="PurchaseOrderDate" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Fecha de pedido"/>
+<Property Name="ValidityStartDate" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="In.período validez"/>
+<Property Name="ValidityEndDate" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Fin período validez"/>
+<Property Name="PurchaseOrderItemText" Type="Edm.String" MaxLength="40" sap:label="Texto breve"/>
+<Property Name="Plant" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Centro"/>
+<Property Name="AccountAssignmentCategory" Type="Edm.String" MaxLength="1" sap:display-format="UpperCase" sap:label="Tipo de imputación"/>
+<Property Name="ServiceLineNumber" Type="Edm.String" MaxLength="10" sap:display-format="NonNegative" sap:label="Número de línea"/>
+<Property Name="Service" Type="Edm.String" MaxLength="18" sap:display-format="UpperCase" sap:label="Número de servicio"/>
+<Property Name="ServiceText" Type="Edm.String" MaxLength="40" sap:label="Texto breve"/>
+<Property Name="MaterialGroup" Type="Edm.String" MaxLength="9" sap:display-format="UpperCase" sap:label="Grupo artículos"/>
+<Property Name="QuantityUnit" Type="Edm.String" MaxLength="3" sap:label="Unidad medida base" sap:quickinfo="Unidad de medida base" sap:semantics="unit-of-measure"/>
+<Property Name="Currency" Type="Edm.String" MaxLength="5" sap:display-format="UpperCase" sap:label="Moneda" sap:quickinfo="Clave de moneda" sap:semantics="currency-code"/>
+<Property Name="PriceUnit" Type="Edm.Decimal" Precision="5" Scale="0" sap:label="Cantidad base"/>
+<Property Name="GrossPrice" Type="Edm.Decimal" Precision="12" Scale="3" sap:unit="Currency" sap:label="Precio bruto"/>
+<Property Name="OrderedQuantity" Type="Edm.Decimal" Precision="13" Scale="3" sap:unit="QuantityUnit" sap:label="Cantidad" sap:quickinfo="Cantidad con signo +/-"/>
+<Property Name="NetAmount" Type="Edm.Decimal" Precision="12" Scale="3" sap:unit="Currency" sap:label="Valor neto" sap:quickinfo="Valor neto de la posición"/>
+<Property Name="CertifiedQuantity" Type="Edm.Decimal" Precision="13" Scale="3" sap:unit="QuantityUnit"/>
+<Property Name="CertifiedAmount" Type="Edm.Decimal" Precision="12" Scale="3" sap:unit="Currency"/>
+<Property Name="PendingQuantity" Type="Edm.Decimal" Precision="13" Scale="3" sap:unit="QuantityUnit"/>
+<Property Name="PendingAmount" Type="Edm.Decimal" Precision="12" Scale="3" sap:unit="Currency"/>
+<Property Name="AvailableQuantity" Type="Edm.Decimal" Precision="14" Scale="3" sap:unit="QuantityUnit"/>
+<Property Name="AvailableAmount" Type="Edm.Decimal" Precision="13" Scale="3" sap:unit="Currency"/>
+</EntityType>
+<EntityType Name="ZC_HES_PurOrdType" sap:label="HES: ordenes con saldo certificable" sap:content-version="1">
+<Key>
+<PropertyRef Name="PurchaseOrder"/>
+</Key>
+<Property Name="PurchaseOrder" Type="Edm.String" Nullable="false" MaxLength="10" sap:display-format="UpperCase" sap:label="Documento compras" sap:quickinfo="Número del documento de compras"/>
+<Property Name="Supplier" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Proveedor"/>
+<Property Name="PurchasingGroup" Type="Edm.String" MaxLength="3" sap:display-format="UpperCase" sap:label="Grupo de compras"/>
+<Property Name="PurchasingOrganization" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Organización compras" sap:quickinfo="Organización de compras"/>
+<Property Name="CreatedByUser" Type="Edm.String" MaxLength="12" sap:display-format="UpperCase" sap:label="Creado por" sap:quickinfo="Usuario de la persona que ha creado un documento de compras"/>
+<Property Name="PurchaseOrderType" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Cl.documento compras" sap:quickinfo="Clase de documento de compras"/>
+<Property Name="PurchaseOrderDate" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Fecha de pedido"/>
+<Property Name="ValidityStartDate" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="In.período validez"/>
+<Property Name="ValidityEndDate" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Fin período validez"/>
+<Property Name="Currency" Type="Edm.String" MaxLength="5" sap:display-format="UpperCase" sap:label="Moneda" sap:quickinfo="Clave de moneda" sap:semantics="currency-code"/>
+<Property Name="NetAmount" Type="Edm.Decimal" Precision="12" Scale="3" sap:unit="Currency"/>
+<Property Name="CertifiedAmount" Type="Edm.Decimal" Precision="12" Scale="3" sap:unit="Currency"/>
+<Property Name="PendingAmount" Type="Edm.Decimal" Precision="12" Scale="3" sap:unit="Currency"/>
+<Property Name="AvailableAmount" Type="Edm.Decimal" Precision="13" Scale="3" sap:unit="Currency"/>
+<NavigationProperty Name="to_Lines" Relationship="ZOS_GW_MM_HES_SRV.assoc_D81472409DC340624324879CF153D688" FromRole="FromRole_assoc_D81472409DC340624324879CF153D688" ToRole="ToRole_assoc_D81472409DC340624324879CF153D688"/>
+</EntityType>
+<Association Name="Asoc_HojaEntrada_HojaEntradaLinea" sap:content-version="1">
+<End Type="ZOS_GW_MM_HES_SRV.HojaEntrada" Multiplicity="1" Role="FromRole_Asoc_HojaEntrada_HojaEntradaLinea"/>
+<End Type="ZOS_GW_MM_HES_SRV.HojaEntradaLinea" Multiplicity="*" Role="ToRole_Asoc_HojaEntrada_HojaEntradaLinea"/>
+<ReferentialConstraint>
+<Principal Role="FromRole_Asoc_HojaEntrada_HojaEntradaLinea">
+<PropertyRef Name="Pedido"/>
+<PropertyRef Name="Posicion"/>
+<PropertyRef Name="Referencia"/>
+</Principal>
+<Dependent Role="ToRole_Asoc_HojaEntrada_HojaEntradaLinea">
+<PropertyRef Name="Pedido"/>
+<PropertyRef Name="Posicion"/>
+<PropertyRef Name="Referencia"/>
+</Dependent>
+</ReferentialConstraint>
+</Association>
+<Association Name="assoc_D81472409DC340624324879CF153D688" sap:content-version="1">
+<End Type="ZOS_GW_MM_HES_SRV.ZC_HES_PurOrdType" Multiplicity="1" Role="FromRole_assoc_D81472409DC340624324879CF153D688"/>
+<End Type="ZOS_GW_MM_HES_SRV.ZC_HES_POLineType" Multiplicity="*" Role="ToRole_assoc_D81472409DC340624324879CF153D688"/>
+</Association>
+<EntityContainer Name="ZOS_GW_MM_HES_SRV_Entities" m:IsDefaultEntityContainer="true" sap:message-scope-supported="true" sap:supported-formats="atom json xlsx">
+<EntitySet Name="ZC_HES_EntrySheet" EntityType="ZOS_GW_MM_HES_SRV.ZC_HES_EntrySheetType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+<EntitySet Name="ZC_HES_POLine" EntityType="ZOS_GW_MM_HES_SRV.ZC_HES_POLineType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+<EntitySet Name="ZC_HES_PurOrd" EntityType="ZOS_GW_MM_HES_SRV.ZC_HES_PurOrdType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+<EntitySet Name="HojaEntradaSet" EntityType="ZOS_GW_MM_HES_SRV.HojaEntrada" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+<EntitySet Name="HojaEntradaLineaSet" EntityType="ZOS_GW_MM_HES_SRV.HojaEntradaLinea" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+<AssociationSet Name="Asoc_HojaEntrada_HojaEntradaLineaSet" Association="ZOS_GW_MM_HES_SRV.Asoc_HojaEntrada_HojaEntradaLinea" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+<End EntitySet="HojaEntradaSet" Role="FromRole_Asoc_HojaEntrada_HojaEntradaLinea"/>
+<End EntitySet="HojaEntradaLineaSet" Role="ToRole_Asoc_HojaEntrada_HojaEntradaLinea"/>
+</AssociationSet>
+<AssociationSet Name="assoc_D81472409DC340624324879CF153D688" Association="ZOS_GW_MM_HES_SRV.assoc_D81472409DC340624324879CF153D688" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+<End EntitySet="ZC_HES_PurOrd" Role="FromRole_assoc_D81472409DC340624324879CF153D688"/>
+<End EntitySet="ZC_HES_POLine" Role="ToRole_assoc_D81472409DC340624324879CF153D688"/>
+</AssociationSet>
+</EntityContainer>
+<Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.SchemaVersion" String="1.0.0"/>
+<Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="ZOS_GW_MM_HES_SRV.ZOS_GW_MM_HES_SRV_Entities">
+<Annotation Term="Common.ApplyMultiUnitBehaviorForSortingAndFiltering" Bool="true"/>
+</Annotations>
+<Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="ZOS_GW_MM_HES_SRV.ZOS_GW_MM_HES_SRV_Entities/ZC_HES_PurOrd">
+<Annotation Term="Capabilities.NavigationRestrictions">
+<Record>
+<PropertyValue Property="RestrictedProperties">
+<Collection>
+<Record>
+<PropertyValue Property="NavigationProperty" NavigationPropertyPath="to_Lines"/>
+<PropertyValue Property="InsertRestrictions">
+<Record>
+<PropertyValue Property="Insertable" Bool="false"/>
+</Record>
+</PropertyValue>
+</Record>
+</Collection>
+</PropertyValue>
+</Record>
+</Annotation>
+</Annotations>
+<Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="ZOS_GW_MM_HES_SRV.ZOS_GW_MM_HES_SRV_Entities"/>
+<atom:link xmlns:atom="http://www.w3.org/2005/Atom" rel="self" href="/sap/opu/odata/sap/ZOS_GW_MM_HES_SRV/$metadata"/>
+<atom:link xmlns:atom="http://www.w3.org/2005/Atom" rel="latest-version" href="/sap/opu/odata/sap/ZOS_GW_MM_HES_SRV/$metadata"/>
+</Schema>
+</edmx:DataServices>
+</edmx:Edmx>

@@ -1,0 +1,108 @@
+_schema-version: "3.2"
+ID: sacde-certificaciones-cap
+version: 0.1.0
+
+description: Certificación de horas HES - Portal de Proveedores SACDE (CAP + HANA Cloud + S/4HANA)
+
+parameters:
+  enable-parallel-deployments: true
+  deploy_mode: html5-repo
+
+build-parameters:
+  before-all:
+    - builder: custom
+      commands:
+        - npm ci
+        - npx cds build --production
+
+modules:
+  - name: sacde-certificaciones-cap-srv
+    type: nodejs
+    path: gen/srv
+    parameters:
+      buildpack: nodejs_buildpack
+      memory: 512M
+      disk-quota: 1024M
+      command: npm start
+      readiness-health-check-type: http
+      readiness-health-check-http-endpoint: /health
+    build-parameters:
+      builder: npm-ci
+      ignore:
+        - node_modules/
+        - default-env.json
+    provides:
+      - name: cap-service
+        properties:
+          srv-url: ${default-url}
+    requires:
+      - name: sacde-certificaciones-cap-db
+      - name: sacde-certificaciones-cap-uaa
+      - name: sacde-certificaciones-cap-dest
+      - name: sacde-certificaciones-cap-conn
+      - name: sacde-certificaciones-cap-logging
+
+  - name: sacde-certificaciones-cap-db-deployer
+    type: hdb
+    path: gen/db
+    parameters:
+      buildpack: nodejs_buildpack
+    build-parameters:
+      builder: npm
+      ignore:
+        - node_modules/
+    requires:
+      - name: sacde-certificaciones-cap-db
+
+  - name: sacde-certificaciones-cap-router
+    type: approuter.nodejs
+    path: app/router
+    parameters:
+      memory: 256M
+      disk-quota: 512M
+    requires:
+      - name: sacde-certificaciones-cap-uaa
+      - name: cap-service
+        group: destinations
+        properties:
+          name: srv-api
+          url: ~{srv-url}
+          forwardAuthToken: true
+
+resources:
+  - name: sacde-certificaciones-cap-db
+    type: com.sap.xs.hdi-container
+    parameters:
+      service: hana
+      service-plan: hdi-shared
+      config:
+        schema: SACDE_CERTIFICACIONES_CAP
+
+  - name: sacde-certificaciones-cap-uaa
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: xsuaa
+      service-plan: application
+      path: ./xs-security.json
+      config:
+        oauth2-configuration:
+          redirect-uris:
+            - https://*.${default-domain}/**
+
+  - name: sacde-certificaciones-cap-dest
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: destination
+      service-plan: lite
+
+  - name: sacde-certificaciones-cap-conn
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: connectivity
+      service-plan: lite
+
+  - name: sacde-certificaciones-cap-logging
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: application-logs
+      service-plan: lite

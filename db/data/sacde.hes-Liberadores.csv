@@ -1,4 +1,4 @@
-ekgrp;usuario;rol;titular;desde;hasta;usuarioSAP
-G01;lib1;Titular;;2020-01-01;2099-12-31;LIB1SAP
-G01;supl1;Suplente;lib1;2020-01-01;2099-12-31;SUPL1SAP
-G01;vencido;Suplente;lib1;2020-01-01;2021-12-31;VENCSAP
+ID;ekgrp;usuario;rol;titular;desde;hasta;usuarioSAP
+f0000000-0000-0000-0000-000000000001;G01;lib1;Titular;;2020-01-01;2099-12-31;LIB1SAP
+f0000000-0000-0000-0000-000000000002;G01;supl1;Suplente;lib1;2020-01-01;2099-12-31;SUPL1SAP
+f0000000-0000-0000-0000-000000000003;G01;vencido;Suplente;lib1;2020-01-01;2021-12-31;VENCSAP

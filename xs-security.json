@@ -1,0 +1,65 @@
+{
+  "xsappname": "sacde-certificaciones-cap",
+  "tenant-mode": "dedicated",
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.Proveedor",
+      "description": "Proveedor: crea y consulta sus certificaciones"
+    },
+    {
+      "name": "$XSAPPNAME.Aprobador",
+      "description": "Aprobador: decide solicitudes de su grupo de compras"
+    },
+    {
+      "name": "$XSAPPNAME.CertSoporte",
+      "description": "Soporte: reprocesa errores SAP y administra liberadores"
+    }
+  ],
+  "attributes": [],
+  "role-templates": [
+    {
+      "name": "Proveedor",
+      "description": "Rol de proveedor del portal",
+      "scope-references": [
+        "$XSAPPNAME.Proveedor"
+      ]
+    },
+    {
+      "name": "Aprobador",
+      "description": "Rol de aprobador / liberador",
+      "scope-references": [
+        "$XSAPPNAME.Aprobador"
+      ]
+    },
+    {
+      "name": "CertSoporte",
+      "description": "Rol de soporte de certificaciones",
+      "scope-references": [
+        "$XSAPPNAME.CertSoporte"
+      ]
+    }
+  ],
+  "role-collections": [
+    {
+      "name": "SACDE_Cert_Proveedor",
+      "description": "Proveedores del portal de certificación",
+      "role-template-references": [
+        "$XSAPPNAME.Proveedor"
+      ]
+    },
+    {
+      "name": "SACDE_Cert_Aprobador",
+      "description": "Aprobadores del portal de certificación",
+      "role-template-references": [
+        "$XSAPPNAME.Aprobador"
+      ]
+    },
+    {
+      "name": "SACDE_Cert_Soporte",
+      "description": "Soporte del portal de certificación",
+      "role-template-references": [
+        "$XSAPPNAME.CertSoporte"
+      ]
+    }
+  ]
+}
